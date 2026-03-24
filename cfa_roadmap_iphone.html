@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CFA Roadmap">
+<meta name="theme-color" content="#FBFAF8">
+<title>CFA Level 1 — Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBFAF8;--white:#FFFFFF;
+  --tx:#1C1C1A;--tx2:#5C5C57;--tx3:#9C9B95;
+  --bd:#E5E3DC;
+  --accent:#2F6B3A;--accent2:#3D8B4B;--accent-bg:#EDF5EF;
+  --red:#C0392B;--red-bg:#FDEDEB;
+  --amber:#D4850A;--amber-bg:#FEF6E8;
+  --blue:#2471A3;--blue-bg:#EBF3FA;
+  --purple:#6C3FA0;--purple-bg:#F2ECF9;
+  --teal:#1A8A7D;--teal-bg:#E8F6F4;
+  --p1:#2471A3;--p2:#2F6B3A;--p3:#D4850A;--p4:#6C3FA0;--p5:#C0392B;--p6:#3C3C3C;
+  --safe-top:env(safe-area-inset-top);
+  --safe-bot:env(safe-area-inset-bottom);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:var(--safe-top);padding-bottom:calc(68px + var(--safe-bot));overflow-x:hidden}
+::selection{background:var(--accent-bg);color:var(--accent)}
+
+/* TOP BAR */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(251,250,248,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);padding:12px 16px;padding-top:calc(12px + var(--safe-top))}
+.topbar-inner{display:flex;align-items:center;gap:12px}
+.topbar-ring{position:relative;width:42px;height:42px;flex-shrink:0}
+.topbar-ring svg{transform:rotate(-90deg)}
+.tr-bg{fill:none;stroke:var(--bd);stroke-width:5}
+.tr-fg{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .8s}
+.tr-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:var(--accent)}
+.topbar-info{flex:1}
+.topbar-title{font-family:'Newsreader',serif;font-size:1.05rem;font-weight:600;line-height:1.2}
+.topbar-title em{color:var(--accent);font-style:italic}
+.topbar-sub{font-size:.68rem;color:var(--tx3)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px}
+.st{background:var(--white);border:1px solid var(--bd);border-radius:10px;padding:10px 8px;text-align:center}
+.st-v{font-size:1.15rem;font-weight:800;line-height:1.2}
+.st-l{font-size:.58rem;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+
+/* CONTENT */
+.content{padding:0 16px 20px}
+
+/* BOTTOM NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(251,250,248,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--bd);display:flex;padding-bottom:var(--safe-bot)}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;cursor:pointer;color:var(--tx3);transition:color .2s}
+.nav-item.on{color:var(--accent)}
+.nav-item svg{width:22px;height:22px}
+.nav-label{font-size:.6rem;font-weight:600;letter-spacing:.02em}
+
+/* PANELS */
+.pnl{display:none}.pnl.on{display:block}
+
+/* ALERTS */
+.al{border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:.82rem;line-height:1.55;border-left:3px solid}
+.al-w{background:var(--amber-bg);border-color:var(--amber);color:#7A5008}
+.al-i{background:var(--blue-bg);border-color:var(--blue);color:#1A4A6E}
+.al-t{background:var(--teal-bg);border-color:var(--teal);color:#0F5C53}
+.al-d{background:var(--red-bg);border-color:var(--red);color:#7A1A10}
+.al strong{font-weight:600}
+
+/* PHASE */
+.phase{margin-bottom:8px;border:1px solid var(--bd);border-radius:12px;background:var(--white);overflow:hidden}
+.ph-h{padding:14px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;-webkit-user-select:none;user-select:none}
+.ph-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.ph-m{flex:1}
+.ph-name{font-weight:600;font-size:.88rem}
+.ph-dates{font-size:.72rem;color:var(--tx3)}
+.ph-r{text-align:right;flex-shrink:0}
+.ph-hrs{font-weight:800;font-size:.95rem}
+.ph-hrs-l{font-size:.58rem;color:var(--tx3)}
+.ph-arr{color:var(--tx3);transition:transform .3s;font-size:.9rem;flex-shrink:0}
+.phase.open .ph-arr{transform:rotate(90deg)}
+.ph-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.phase.open .ph-body{max-height:5000px}
+.ph-inner{padding:0 14px 14px;border-top:1px solid var(--bd)}
+
+/* WEEK */
+.wk{padding:10px 0;border-bottom:1px solid #F0EEE8}
+.wk:last-of-type{border-bottom:none}
+.wk-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.wk-n{font-size:.7rem;font-weight:700;color:var(--tx3);background:var(--bg);border-radius:4px;padding:2px 8px}
+.wk-h{font-weight:700;font-size:.78rem;color:var(--tx3)}
+.wk-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
+.t{padding:3px 9px;border-radius:5px;font-size:.72rem;font-weight:600}
+.wk-d{font-size:.8rem;color:var(--tx2);line-height:1.55}
+
+/* CHECKPOINT */
+.ckpt{margin:8px 0;padding:10px 12px;border-radius:10px;font-size:.78rem;line-height:1.55;border-left:3px solid}
+.ckpt-ok{background:var(--accent-bg);border-color:var(--accent);color:#1D4A24}
+.ckpt-warn{background:var(--amber-bg);border-color:var(--amber);color:#7A5008}
+.ckpt-final{background:var(--red-bg);border-color:var(--red);color:#7A1A10}
+
+/* CHECKLIST */
+.cks{margin-top:10px}
+.ck{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:8px;font-size:.82rem;color:var(--tx2);cursor:pointer;transition:background .15s;min-height:44px}
+.ck:active{background:rgba(0,0,0,.03)}
+.ck input{accent-color:var(--accent);width:20px;height:20px;flex-shrink:0;cursor:pointer}
+.ck.done{opacity:.4;text-decoration:line-through}
+
+/* TRACKER CARD */
+.tc{background:var(--white);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:10px}
+.tc-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tc-t{font-weight:700;font-size:.9rem}
+.tc-hint{font-size:.68rem;color:var(--tx3)}
+
+/* WEEK SELECTOR */
+.ws{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ws-btn{width:44px;height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--white);color:var(--tx2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:all .15s}
+.ws-btn:active{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.ws-label{font-size:.88rem;font-weight:600;flex:1;text-align:center}
+
+/* HOUR GRID */
+.hg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:10px}
+.hg-d{display:flex;flex-direction:column;align-items:center;gap:3px}
+.hg-lbl{font-size:.6rem;font-weight:700;color:var(--tx3)}
+.hg-target{font-size:.55rem;color:var(--tx3)}
+.hg-inp{width:100%;text-align:center;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 2px;font-size:1rem;font-weight:700;color:var(--tx);font-family:inherit}
+.hg-inp:focus{outline:none;border-color:var(--accent);background:var(--white)}
+.hg-sum{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--bd)}
+.hg-total{font-size:.85rem;color:var(--tx2)}.hg-total b{color:var(--tx);font-size:1.05rem}
+.hg-badge{padding:5px 14px;border-radius:20px;font-size:.72rem;font-weight:700}
+
+/* CUMUL */
+.cum-bar{height:10px;background:var(--bg);border:1px solid var(--bd);border-radius:5px;overflow:hidden;margin:8px 0}
+.cum-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .6s}
+.cum-labels{display:flex;justify-content:space-between;font-size:.62rem;color:var(--tx3)}
+
+/* SCORE */
+.sc-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #F0EEE8;min-height:44px}
+.sc-row:last-child{border-bottom:none}
+.sc-mod{flex:1;font-size:.82rem;font-weight:500}
+.sc-inp{width:58px;text-align:center;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 4px;font-size:.9rem;font-weight:700;color:var(--tx);font-family:inherit}
+.sc-inp:focus{outline:none;border-color:var(--accent)}
+.sc-bar{width:70px;height:6px;background:var(--bg);border:1px solid var(--bd);border-radius:3px;overflow:hidden;flex-shrink:0}
+.sc-fill{height:100%;border-radius:3px;transition:width .4s,background .3s}
+.sc-st{font-size:.7rem;font-weight:700;min-width:24px;text-align:center}
+
+/* BURNOUT */
+.bo{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.bo-l{padding:14px 8px;border-radius:10px;text-align:center;cursor:pointer;font-size:.82rem;font-weight:600;border:2px solid transparent;transition:all .2s;opacity:.55;min-height:44px;display:flex;align-items:center;justify-content:center}
+.bo-l:active{transform:scale(.97)}
+.bo-l.sel{opacity:1;border-color:var(--tx)}
+.bo-adv{font-size:.82rem;color:var(--tx2);line-height:1.6;padding:12px;background:var(--bg);border-radius:10px;min-height:50px}
+
+/* NOTES */
+.n-ta{width:100%;min-height:120px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;font-family:inherit;font-size:.88rem;color:var(--tx);resize:vertical;line-height:1.6}
+.n-ta:focus{outline:none;border-color:var(--accent)}
+.n-ta::placeholder{color:var(--tx3)}
+
+/* ROUTINE */
+.rb{background:var(--white);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:8px;border-top:3px solid}
+.rb-time{font-size:.62rem;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.rb-t{font-weight:700;font-size:.9rem;margin-bottom:4px}
+.rb-d{font-size:.8rem;color:var(--tx2);line-height:1.55}
+.rb-dur{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:6px;font-size:.72rem;font-weight:600}
+
+/* RULES */
+.ru{background:var(--white);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:8px}
+.ru-n{font-size:.6rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.ru-t{font-weight:700;font-size:.9rem;margin-bottom:4px}
+.ru-d{font-size:.8rem;color:var(--tx2);line-height:1.55}
+
+/* RESOURCE */
+.rs{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #F0EEE8;min-height:50px}
+.rs:last-child{border-bottom:none}
+.rs-i{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.rs-info{flex:1}.rs-name{font-weight:600;font-size:.86rem}.rs-desc{font-size:.72rem;color:var(--tx3);line-height:1.4}
+.rs-tag{padding:4px 10px;border-radius:6px;font-size:.68rem;font-weight:600;flex-shrink:0}
+
+/* PSM */
+.psm{background:var(--purple-bg);border:1px solid #D5C9EE;border-radius:12px;padding:12px 14px;margin-top:8px}
+.psm b{color:var(--purple);font-size:.86rem}
+.psm p{font-size:.78rem;color:#4A3080;line-height:1.55;margin-top:2px}
+
+/* SECTION TITLE */
+.sec-t{font-family:'Newsreader',serif;font-size:1.2rem;font-weight:600;margin:16px 0 10px}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--white);border:1px solid var(--bd);border-radius:10px;padding:10px 20px;font-size:.82rem;color:var(--accent);font-weight:600;opacity:0;transition:all .3s;z-index:100;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* INSTALL BANNER */
+.install{background:var(--accent);color:#fff;border-radius:12px;padding:14px;margin-bottom:12px;text-align:center;font-size:.82rem;line-height:1.5}
+.install strong{font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-ring">
+      <svg width="100%" height="100%" viewBox="0 0 50 50">
+        <circle class="tr-bg" cx="25" cy="25" r="20"/>
+        <circle class="tr-fg" id="heroRing" cx="25" cy="25" r="20" stroke-dasharray="125.66" stroke-dashoffset="125.66"/>
+      </svg>
+      <div class="tr-txt" id="heroPct">0%</div>
+    </div>
+    <div class="topbar-info">
+      <div class="topbar-title">CFA Level 1 &mdash; <em>Ao&ucirc;t 2026</em></div>
+      <div class="topbar-sub">21 semaines &middot; 32 h/sem &middot; 672 h total</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="st"><div class="st-v" style="color:var(--blue)" id="sHours">0 h</div><div class="st-l">Heures faites</div></div>
+  <div class="st"><div class="st-v" style="color:var(--accent)">672 h</div><div class="st-l">Objectif</div></div>
+  <div class="st"><div class="st-v" style="color:var(--amber)" id="sAvg">&mdash;</div><div class="st-l">Score QCM</div></div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- INSTALL TIP -->
+<div class="install" id="installTip">
+  <strong>Ajoute cette page &agrave; ton &eacute;cran d'accueil :</strong><br>
+  Appuie sur le bouton Partager (&#9997;) puis &laquo;&nbsp;Sur l'&eacute;cran d'accueil&nbsp;&raquo;
+</div>
+
+<!-- ===== PLANNING ===== -->
+<div class="pnl on" id="p-plan">
+<div class="al al-w"><strong>Checkpoint &mdash; 31 mai (S10) :</strong> Phases 1 et 2 termin&eacute;es + QCM &ge; 60&nbsp;% sur Quant, FSA et Equity &rarr; continue vers ao&ucirc;t. Sinon, reporte &agrave; novembre.</div>
+<div class="al al-i"><strong>Strat&eacute;gie anglais :</strong> Glossaire bilingue d&egrave;s S1. QCM en anglais. Vid&eacute;os Mark Meldrum sous-titres EN. Objectif : penser en anglais d&egrave;s S8.</div>
+<div id="timeline"></div>
+<div class="psm"><b>Financial Modeling et Python (PSM)</b><p>Hors examen. Sur tes temps libres uniquement. Ne sacrifie jamais de temps L1 pour eux.</p></div>
+</div>
+
+<!-- ===== SUIVI ===== -->
+<div class="pnl" id="p-track">
+<div class="tc">
+  <div class="tc-h"><span class="tc-t">Heures de travail</span><span class="tc-hint">32 h/semaine</span></div>
+  <div class="ws"><button class="ws-btn" onclick="chgWk(-1)">&lsaquo;</button><div class="ws-label" id="wkLabel">Semaine 1</div><button class="ws-btn" onclick="chgWk(1)">&rsaquo;</button></div>
+  <div class="hg" id="hrGrid"></div>
+  <div class="hg-sum"><div class="hg-total">Semaine : <b id="wkTot">0 h</b> / 32 h</div><div class="hg-badge" id="wkBdg" style="background:var(--bg);color:var(--tx3)">&mdash;</div></div>
+</div>
+<div class="tc">
+  <div class="tc-h"><span class="tc-t">Heures cumul&eacute;es</span><span class="tc-hint" id="cumHint">0 / 672 h</span></div>
+  <div class="cum-bar"><div class="cum-fill" id="cumFill" style="width:0%"></div></div>
+  <div class="cum-labels"><span>0 h</span><span style="color:var(--amber)">336 h</span><span>672 h</span></div>
+</div>
+<div class="tc">
+  <div class="tc-h"><span class="tc-t">Scores QCM</span><span class="tc-hint">Objectif : 70 %</span></div>
+  <div id="scoreRows"></div>
+</div>
+<div class="tc">
+  <div class="tc-h"><span class="tc-t">&Eacute;nergie</span></div>
+  <div class="bo" id="boScale"></div>
+  <div class="bo-adv" id="boAdv">S&eacute;lectionne ton niveau.</div>
+</div>
+<div class="tc">
+  <div class="tc-h"><span class="tc-t">Notes</span></div>
+  <textarea class="n-ta" id="notesTA" placeholder="Points &agrave; revoir, difficult&eacute;s, progr&egrave;s..."></textarea>
+</div>
+</div>
+
+<!-- ===== METHODE ===== -->
+<div class="pnl" id="p-method">
+<div class="sec-t">Journ&eacute;e type</div>
+<div class="rb" style="border-top-color:var(--blue)"><div class="rb-time">Matin</div><div class="rb-t">Apprentissage</div><div class="rb-d">Lecture du curriculum et prise de notes en anglais. Concentration maximale le matin.</div><div class="rb-dur" style="background:var(--blue-bg);color:var(--blue)">Semaine 2 h / Week-end 3 h</div></div>
+<div class="rb" style="border-top-color:var(--accent)"><div class="rb-time">Apr&egrave;s-midi</div><div class="rb-t">QCM chronomtr&eacute;s</div><div class="rb-d">Questions en anglais, 1 min 30 par question. Analyse de chaque erreur apr&egrave;s la session.</div><div class="rb-dur" style="background:var(--accent-bg);color:var(--accent)">Semaine 1 h 30 / Week-end 2 h</div></div>
+<div class="rb" style="border-top-color:var(--purple)"><div class="rb-time">Soir</div><div class="rb-t">R&eacute;vision et Anki</div><div class="rb-d">30 min d'Anki (formules + vocabulaire), puis relecture des erreurs.</div><div class="rb-dur" style="background:var(--purple-bg);color:var(--purple)">Semaine 30 min / Week-end 1 h</div></div>
+
+<div class="sec-t">R&egrave;gles essentielles</div>
+<div class="ru"><div class="ru-n">01</div><div class="ru-t">R&eacute;partition 50 / 30 / 20</div><div class="ru-d">50 % lecture, 30 % QCM, 20 % r&eacute;vision des erreurs. Ne lis jamais sans faire de QCM dans les 24 h.</div></div>
+<div class="ru"><div class="ru-n">02</div><div class="ru-t">Tout en anglais</div><div class="ru-d">QCM, notes, fiches : tout en anglais. Seul le glossaire reste bilingue.</div></div>
+<div class="ru"><div class="ru-n">03</div><div class="ru-t">R&eacute;p&eacute;tition espac&eacute;e</div><div class="ru-d">Anki tous les jours, 30 min. Chaque dimanche : 1 h de r&eacute;vision des modules pr&eacute;c&eacute;dents.</div></div>
+<div class="ru"><div class="ru-n">04</div><div class="ru-t">32 h par semaine</div><div class="ru-d">4 h/jour en semaine, 6 h/jour le week-end. Sessions de 90 min max, 15 min de pause.</div></div>
+<div class="ru"><div class="ru-n">05</div><div class="ru-t">Classement des erreurs</div><div class="ru-d">Chaque QCM rat&eacute; &rarr; Anki. Classe : concept incompris, inattention ou pi&egrave;ge anglais.</div></div>
+<div class="ru"><div class="ru-n">06</div><div class="ru-t">Prot&egrave;ge ton &eacute;nergie</div><div class="ru-d">Fatigue accumul&eacute;e ? R&eacute;duis &agrave; 20 h une semaine. Mieux vaut ralentir que craquer.</div></div>
+
+<div class="al al-t" style="margin-top:12px"><strong>AMF &rarr; Ethics :</strong> Ton AMF t'a donn&eacute; le r&eacute;flexe d&eacute;ontologique. M&ecirc;me logique au CFA : conflits d'int&eacute;r&ecirc;t, devoir fiduciaire, info privil&eacute;gi&eacute;e.</div>
+<div class="al al-t"><strong>GEA &rarr; FSA :</strong> Ton BUT couvre le PCG. Le CFA utilise IFRS et US GAAP. Fais une fiche PCG vs IFRS vs US GAAP d&egrave;s S7.</div>
+</div>
+
+<!-- ===== OUTILS ===== -->
+<div class="pnl" id="p-tools">
+<div class="tc">
+  <div class="tc-t" style="margin-bottom:10px">Ressources</div>
+  <div class="rs"><div class="rs-i" style="background:var(--red-bg)">&#x1F4F9;</div><div class="rs-info"><div class="rs-name">Mark Meldrum (YouTube)</div><div class="rs-desc">Cours gratuits Level 1. Rythme lent et clair, id&eacute;al pour l'anglais.</div></div><div class="rs-tag" style="background:var(--accent-bg);color:var(--accent)">Gratuit</div></div>
+  <div class="rs"><div class="rs-i" style="background:var(--blue-bg)">&#x1F4F1;</div><div class="rs-info"><div class="rs-name">Anki</div><div class="rs-desc">R&eacute;p&eacute;tition espac&eacute;e pour formules et vocabulaire anglais.</div></div><div class="rs-tag" style="background:var(--accent-bg);color:var(--accent)">Gratuit</div></div>
+  <div class="rs"><div class="rs-i" style="background:var(--purple-bg)">&#x1F4DA;</div><div class="rs-info"><div class="rs-name">CFA Institute QBank</div><div class="rs-desc">Questions officielles incluses dans l'inscription. Source principale.</div></div><div class="rs-tag" style="background:var(--blue-bg);color:var(--blue)">Inclus</div></div>
+  <div class="rs"><div class="rs-i" style="background:var(--amber-bg)">&#x1F4D6;</div><div class="rs-info"><div class="rs-name">Kaplan Schweser</div><div class="rs-desc">R&eacute;sum&eacute;s condens&eacute;s du curriculum officiel.</div></div><div class="rs-tag" style="background:var(--amber-bg);color:var(--amber)">Payant</div></div>
+  <div class="rs"><div class="rs-i" style="background:var(--teal-bg)">&#x1F9EE;</div><div class="rs-info"><div class="rs-name">Calculatrice BA II Plus</div><div class="rs-desc">Obligatoire le jour J. Entra&icirc;ne-toi d&egrave;s S1.</div></div><div class="rs-tag" style="background:var(--red-bg);color:var(--red)">Obligatoire</div></div>
+</div>
+<div class="al al-d" style="margin-top:10px"><strong>Pi&egrave;ges &agrave; &eacute;viter :</strong><br>&bull; Pas plus de 60 % du temps en lecture<br>&bull; Ne traduis pas les QCM en fran&ccedil;ais dans ta t&ecirc;te<br>&bull; Ne saute jamais Anki<br>&bull; 7 h de sommeil minimum<br>&bull; Pas de mocks avant S20</div>
+</div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="nav">
+  <div class="nav-item on" onclick="goTab('plan')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 14l2 2 4-4"/></svg>
+    <span class="nav-label">Planning</span>
+  </div>
+  <div class="nav-item" onclick="goTab('track')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+    <span class="nav-label">Suivi</span>
+  </div>
+  <div class="nav-item" onclick="goTab('method')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+    <span class="nav-label">M&eacute;thode</span>
+  </div>
+  <div class="nav-item" onclick="goTab('tools')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    <span class="nav-label">Outils</span>
+  </div>
+</div>
+
+<div class="toast" id="toast">&#10003; Sauvegard&eacute;</div>
+
+<script>
+var PHASES=[
+{id:1,name:"Fondations L0 + anglais",dates:"S1\u2013S4 \u00b7 24 mars \u2013 20 avril",hrs:128,color:"--p1",weeks:[
+{n:"S1",tags:[["Quant Methods L0","--p1"],["Glossaire","--tx3"]],d:"TVM, statistiques descriptives. Cr\u00e9ation du glossaire (30 termes/sem). 1 h de vid\u00e9o EN/jour. Installation d\u2019Anki.",h:"32 h"},
+{n:"S2",tags:[["Quant L0 \u2014 fin","--p1"],["Economics L0","--p1"]],d:"Probabilit\u00e9s, distributions. D\u00e9but \u00e9conomie (offre/demande, PIB). Premiers QCM en anglais.",h:"32 h"}
+],ckpt:{type:"ok",txt:"Mini-check S2 : glossaire \u2265 60 termes \u00b7 Quant L0 QCM \u2265 65 % \u00b7 compr\u00e9hension des \u00e9nonc\u00e9s sans traducteur."},weeks2:[
+{n:"S3",tags:[["Economics L0 \u2014 fin","--p1"],["FSA L0","--p1"]],d:"Fin \u00e9conomie L0. D\u00e9but FSA (bilan, compte de r\u00e9sultat, flux). Ton GEA = avantage. Focus vocabulaire comptable EN.",h:"32 h"},
+{n:"S4",tags:[["FSA L0 \u2014 fin","--p1"],["R\u00e9vision P1","--p5"]],d:"Fin FSA L0. R\u00e9vision compl\u00e8te des 3 modules. QCM rat\u00e9s refaits. Dimanche : test blanc (30 questions).",h:"32 h"}
+],ckpt2:{type:"ok",txt:"Checkpoint P1 (fin S4) : 3 modules L0 termin\u00e9s \u00b7 QCM \u2265 70 % chacun \u00b7 glossaire \u2265 120 termes \u00b7 QCM en anglais sans blocage."},
+checks:["Glossaire EN\u2194FR cr\u00e9\u00e9 (120+ termes)","Anki install\u00e9 avec decks actifs","Quant Methods L0 termin\u00e9 \u2014 QCM \u2265 70 %","Economics L0 termin\u00e9 \u2014 QCM \u2265 70 %","FSA L0 termin\u00e9 \u2014 QCM \u2265 70 %","Test blanc P1 (30 questions) r\u00e9alis\u00e9"]},
+
+{id:2,name:"Piliers L1 \u2014 Quant, FSA, Equity",dates:"S5\u2013S10 \u00b7 21 avril \u2013 1er juin",hrs:192,color:"--p2",weeks:[
+{n:"S5\u2013S6",tags:[["Quant Methods L1","--p2"]],d:"Tests d\u2019hypoth\u00e8se, r\u00e9gressions, s\u00e9ries temporelles. 50 QCM/sem minimum. Dimanche : r\u00e9vision via Anki.",h:"64 h"}
+],ckpt:{type:"ok",txt:"Mini-check S6 : Quant L1 termin\u00e9 \u00b7 QCM \u2265 65 % \u00b7 capacit\u00e9 \u00e0 expliquer une r\u00e9gression sans notes."},weeks2:[
+{n:"S7\u2013S8",tags:[["FSA L1","--p2"]],d:"Inventaires, contrats de location, imp\u00f4ts diff\u00e9r\u00e9s, ratios, qualit\u00e9 des r\u00e9sultats. Module le plus dense : fiches de formules obligatoires.",h:"64 h"}
+],ckpt2:{type:"ok",txt:"Mini-check S8 : FSA L1 termin\u00e9 \u00b7 QCM \u2265 65 % \u00b7 conversion LIFO/FIFO ma\u00eetris\u00e9e."},weeks3:[
+{n:"S9\u2013S10",tags:[["Equity L1","--p2"],["CHECKPOINT","--p3"]],d:"Valorisation (DDM, multiples, EV/EBITDA), march\u00e9s, indices. Fin S10 : test blanc 90 questions (Quant + FSA + Equity).",h:"64 h"}
+],ckpt3:{type:"warn",txt:"CHECKPOINT D\u00c9CISIONNEL \u2014 fin S10 (31 mai) : continuer si phases 1-2 termin\u00e9es, test blanc \u2265 60 %, anglais g\u00e9rable. Reporter si score < 50 % ou retard > 2 semaines."},
+checks:["Quant Methods L1 termin\u00e9 \u2014 QCM \u2265 65 %","Fiches formules Quant compl\u00e8tes","FSA L1 termin\u00e9 \u2014 QCM \u2265 65 %","Fiches formules FSA compl\u00e8tes","Equity L1 termin\u00e9 \u2014 QCM \u2265 65 %","Test blanc S10 (90 Q) r\u00e9alis\u00e9","D\u00e9cision go/no-go prise"]},
+
+{id:3,name:"Blocs majeurs \u2014 FI, Eco, Corp",dates:"S11\u2013S14 \u00b7 2\u201329 juin",hrs:128,color:"--p3",weeks:[
+{n:"S11\u2013S12",tags:[["Fixed Income L1","--p3"]],d:"Valorisation obligations, courbe des taux, duration/convexit\u00e9, spreads. Module difficile : ton exp\u00e9rience bancaire aide.",h:"64 h"}
+],ckpt:{type:"ok",txt:"Mini-check S12 : Fixed Income termin\u00e9 \u00b7 QCM \u2265 65 % \u00b7 calcul de duration ma\u00eetris\u00e9."},weeks2:[
+{n:"S13",tags:[["Economics L1","--p3"]],d:"Macro/micro avanc\u00e9es, forex, cycles, politique mon\u00e9taire. Le L0 t\u2019a pr\u00e9par\u00e9 : avance plus vite.",h:"32 h"},
+{n:"S14",tags:[["Corporate Issuers L1","--p3"]],d:"Gouvernance, structure du capital, ESG. Module plus l\u00e9ger.",h:"32 h"}
+],ckpt2:{type:"ok",txt:"Checkpoint P3 (fin S14) : test blanc 60 Q (FI + Eco + Corp) \u2265 65 % \u00b7 Anki \u00e0 jour \u00b7 heures \u2265 384 h."},
+checks:["Fixed Income L1 termin\u00e9 \u2014 QCM \u2265 65 %","Fiches formules FI compl\u00e8tes","Economics L1 termin\u00e9 \u2014 QCM \u2265 65 %","Corporate Issuers L1 termin\u00e9 \u2014 QCM \u2265 65 %","Test blanc P3 (60 Q) r\u00e9alis\u00e9"]},
+
+{id:4,name:"Compl\u00e9ments \u2014 Deriv, Alts, PM",dates:"S15\u2013S17 \u00b7 30 juin \u2013 20 juil.",hrs:96,color:"--p4",weeks:[
+{n:"S15",tags:[["Derivatives L1","--p4"]],d:"Options, futures, swaps, forwards. Redout\u00e9 mais court au L1. Tes bases Quant aident. Sch\u00e9mas de payoff.",h:"32 h"},
+{n:"S16",tags:[["Alt. Investments L1","--p4"]],d:"Capital-investissement, hedge funds, immobilier, mati\u00e8res premi\u00e8res. M\u00e9morisation, peu de calcul.",h:"32 h"},
+{n:"S17",tags:[["Portfolio Mgmt L1","--p4"]],d:"Th\u00e9orie moderne du portefeuille, CAPM, IPS, allocation d\u2019actifs. Synth\u00e8se de tout.",h:"32 h"}
+],ckpt:{type:"ok",txt:"Checkpoint P4 (fin S17) : tous modules sauf Ethics termin\u00e9s \u00b7 QCM \u2265 65 % partout \u00b7 test blanc 120 Q \u2265 60 % \u00b7 heures \u2265 480 h."},
+checks:["Derivatives L1 termin\u00e9 \u2014 QCM \u2265 65 %","Alt. Investments L1 termin\u00e9 \u2014 QCM \u2265 65 %","Portfolio Mgmt L1 termin\u00e9 \u2014 QCM \u2265 65 %","Test blanc P4 (120 Q hors Ethics) r\u00e9alis\u00e9"]},
+
+{id:5,name:"Ethics + r\u00e9vision intensive",dates:"S18\u2013S19 \u00b7 21 juil. \u2013 3 ao\u00fbt",hrs:64,color:"--p5",weeks:[
+{n:"S18",tags:[["Ethics L1","--p5"]],d:"Code of Ethics, Standards, GIPS. Sc\u00e9narios et m\u00e9morisation. Ton AMF aide pour la logique d\u00e9ontologique.",h:"32 h"},
+{n:"S19",tags:[["Ethics \u2014 fin","--p5"],["R\u00e9vision","--tx3"]],d:"Fin Ethics. R\u00e9vision intensive des 3 modules les plus faibles. QCM rat\u00e9s refaits. Fiches consolid\u00e9es.",h:"32 h"}
+],ckpt:{type:"warn",txt:"Checkpoint P5 (fin S19) : Ethics QCM \u2265 70 % \u00b7 tous modules \u2265 65 % \u00b7 formules ma\u00eetris\u00e9es \u00b7 heures \u2265 544 h."},
+checks:["Ethics L1 termin\u00e9 \u2014 QCM \u2265 70 %","3 modules faibles r\u00e9vis\u00e9s","Fiches formules consolid\u00e9es"]},
+
+{id:6,name:"Examens blancs \u2014 sprint final",dates:"S20\u2013S21 \u00b7 4\u201320 ao\u00fbt",hrs:64,color:"--p6",weeks:[
+{n:"S20",tags:[["Mock 1","--p6"],["Mock 2","--p6"]],d:"2 mocks en conditions r\u00e9elles (2 \u00d7 2 h 15). Analyse d\u00e9taill\u00e9e de chaque erreur. R\u00e9vision cibl\u00e9e.",h:"32 h"},
+{n:"S21",tags:[["Mock 3","--p6"],["Jour J","--p5"]],d:"Dernier mock lundi. Mar\u2013jeu : r\u00e9vision l\u00e9g\u00e8re Ethics + formules. Vendredi : repos. 20 ao\u00fbt : examen.",h:"32 h"}
+],ckpt:{type:"final",txt:"V\u00e9rification finale : mocks \u2265 70 % = pr\u00eat. 60\u201370 % = r\u00e9vise les lacunes. < 60 % = intensifie les derniers jours."},
+checks:["Mock 1 r\u00e9alis\u00e9 + analyse termin\u00e9e","Mock 2 r\u00e9alis\u00e9 + analyse termin\u00e9e","Mock 3 r\u00e9alis\u00e9","Score moyen mocks \u2265 70 %","Repos la veille"]}
+];
+
+var MODULES=["Quant Methods","Economics","FSA","Equity","Fixed Income","Corporate Issuers","Derivatives","Alt. Investments","Portfolio Mgmt","Ethics"];
+var BO_MSG=["","Bonne \u00e9nergie ! Pousse sur les modules difficiles.","Rythme correct. Maintiens tes sessions, marche entre chaque bloc.","Fatigue d\u00e9tect\u00e9e. R\u00e9duis \u00e0 3 h/jour cette semaine. Privil\u00e9gie les QCM. 8 h de sommeil.","Alerte. 1\u20132 jours de repos complet. Un \u00e9puisement compromet tout."];
+var WKS=[];(function(){var d=new Date(2026,2,24);for(var i=0;i<21;i++){WKS.push(new Date(d));d.setDate(d.getDate()+7);}})();
+
+var S={checks:{},scores:{},wh:{},bo:0,notes:"",cw:0};
+var svT=null;
+
+async function load(){try{var r=await window.storage.get("cfa_mobile_v1");if(r&&r.value)S=JSON.parse(r.value);}catch(e){try{var l=localStorage.getItem("cfa_mobile_v1");if(l)S=JSON.parse(l);}catch(e2){}}}
+async function persist(){try{await window.storage.set("cfa_mobile_v1",JSON.stringify(S));}catch(e){try{localStorage.setItem("cfa_mobile_v1",JSON.stringify(S));}catch(e2){}}showToast();}
+function sav(){clearTimeout(svT);svT=setTimeout(persist,500);}
+function showToast(){var t=document.getElementById("toast");t.classList.add("show");setTimeout(function(){t.classList.remove("show");},1200);}
+
+function buildTimeline(){
+  var el=document.getElementById("timeline");var h="";
+  PHASES.forEach(function(p){
+    var col="var("+p.color+")";
+    h+='<div class="phase'+(p.id===1?' open':'')+'">';
+    h+='<div class="ph-h" onclick="this.closest(\'.phase\').classList.toggle(\'open\')">';
+    h+='<div class="ph-dot" style="background:'+col+'"></div>';
+    h+='<div class="ph-m"><div class="ph-name">'+p.name+'</div><div class="ph-dates">'+p.dates+'</div></div>';
+    h+='<div class="ph-r"><div class="ph-hrs" style="color:'+col+'">'+p.hrs+' h</div><div class="ph-hrs-l">Budget</div></div>';
+    h+='<div class="ph-arr">\u203A</div></div>';
+    h+='<div class="ph-body"><div class="ph-inner">';
+    function rw(w){return '<div class="wk"><div class="wk-top"><span class="wk-n">'+w.n+'</span><span class="wk-h">'+w.h+'</span></div><div class="wk-tags">'+w.tags.map(function(t){return '<span class="t" style="background:color-mix(in srgb,var('+t[1]+') 12%,transparent);color:var('+t[1]+')">'+t[0]+'</span>';}).join("")+'</div><div class="wk-d">'+w.d+'</div></div>';}
+    function rc(c){return '<div class="ckpt ckpt-'+c.type+'">'+c.txt+'</div>';}
+    ["weeks","ckpt","weeks2","ckpt2","weeks3","ckpt3"].forEach(function(k){if(!p[k])return;if(Array.isArray(p[k]))p[k].forEach(function(w){h+=rw(w);});else h+=rc(p[k]);});
+    h+='<div class="cks">';
+    p.checks.forEach(function(c,i){var key="p"+p.id+"_"+i;h+='<label class="ck'+(S.checks[key]?' done':'')+'"><input type="checkbox"'+(S.checks[key]?' checked':'')+' data-key="'+key+'" onchange="togCk(this)"> '+c+'</label>';});
+    h+='</div></div></div></div>';
+  });
+  el.innerHTML=h;
+}
+function togCk(cb){S.checks[cb.dataset.key]=cb.checked;cb.closest(".ck").classList.toggle("done",cb.checked);sav();upAll();}
+
+function buildScores(){
+  document.getElementById("scoreRows").innerHTML=MODULES.map(function(m){
+    var v=S.scores[m]||0;var col=v>=70?"var(--accent)":v>=60?"var(--amber)":"var(--red)";
+    return '<div class="sc-row"><div class="sc-mod">'+m+'</div><input class="sc-inp" type="number" min="0" max="100" value="'+(v||"")+'" placeholder="\u2014" data-mod="'+m+'" onchange="setSc(this)"><div class="sc-bar"><div class="sc-fill" style="width:'+v+'%;background:'+col+'"></div></div><div class="sc-st" style="color:'+col+'">'+(v>=70?"\u2713":v>=60?"~":v>0?"\u2717":"\u2014")+'</div></div>';
+  }).join("");
+}
+function setSc(i){S.scores[i.dataset.mod]=Math.min(100,Math.max(0,parseInt(i.value)||0));sav();buildScores();upAll();}
+
+function buildBo(){
+  var ls=["En forme","Correct","Fatigu\u00e9","\u00c9puis\u00e9"];
+  var cs=[{b:"var(--accent-bg)",c:"var(--accent)"},{b:"var(--blue-bg)",c:"var(--blue)"},{b:"var(--amber-bg)",c:"var(--amber)"},{b:"var(--red-bg)",c:"var(--red)"}];
+  document.getElementById("boScale").innerHTML=ls.map(function(l,i){return '<div class="bo-l'+(S.bo===i+1?" sel":"")+'" style="background:'+cs[i].b+';color:'+cs[i].c+'" onclick="setBo('+(i+1)+',this)">'+l+'</div>';}).join("");
+  if(S.bo)document.getElementById("boAdv").textContent=BO_MSG[S.bo];
+}
+function setBo(l,el){S.bo=l;document.querySelectorAll(".bo-l").forEach(function(e){e.classList.remove("sel");});el.classList.add("sel");document.getElementById("boAdv").textContent=BO_MSG[l];sav();}
+
+function buildHrs(){
+  var days=[["Lun","4 h"],["Mar","4 h"],["Mer","4 h"],["Jeu","4 h"],["Ven","4 h"],["Sam","6 h"],["Dim","6 h"]];
+  var k="w"+S.cw;if(!S.wh[k])S.wh[k]=[0,0,0,0,0,0,0];
+  document.getElementById("hrGrid").innerHTML=days.map(function(d,i){return '<div class="hg-d"><div class="hg-lbl">'+d[0]+'</div><div class="hg-target">'+d[1]+'</div><input class="hg-inp" type="number" min="0" max="14" step="0.5" value="'+(S.wh[k][i]||"")+'" placeholder="0" data-i="'+i+'" onchange="setHr(this)"></div>';}).join("");
+  upWk();
+}
+function setHr(inp){var k="w"+S.cw;if(!S.wh[k])S.wh[k]=[0,0,0,0,0,0,0];S.wh[k][parseInt(inp.dataset.i)]=parseFloat(inp.value)||0;sav();upWk();upAll();}
+function chgWk(d){S.cw=Math.max(0,Math.min(20,S.cw+d));buildHrs();}
+function fD(d){return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});}
+function upWk(){
+  var s=WKS[S.cw],e=new Date(s);e.setDate(e.getDate()+6);
+  document.getElementById("wkLabel").textContent="Semaine "+(S.cw+1)+" \u2014 "+fD(s)+" au "+fD(e);
+  var k="w"+S.cw,hrs=S.wh[k]||[0,0,0,0,0,0,0],tot=Math.round(hrs.reduce(function(a,b){return a+b;},0)*10)/10;
+  document.getElementById("wkTot").textContent=tot+" h";
+  var b=document.getElementById("wkBdg");
+  if(tot>=32){b.textContent="Objectif atteint";b.style.background="var(--accent-bg)";b.style.color="var(--accent)";}
+  else if(tot>=25){b.textContent="En bonne voie";b.style.background="var(--amber-bg)";b.style.color="var(--amber)";}
+  else if(tot>0){b.textContent="En retard";b.style.background="var(--red-bg)";b.style.color="var(--red)";}
+  else{b.textContent="\u2014";b.style.background="var(--bg)";b.style.color="var(--tx3)";}
+}
+function totH(){var t=0;for(var k in S.wh)if(Array.isArray(S.wh[k]))t+=S.wh[k].reduce(function(a,b){return a+b;},0);return Math.round(t*10)/10;}
+function upAll(){
+  var th=totH();
+  var cbs=document.querySelectorAll(".ck input[type=checkbox]");
+  var done=0;cbs.forEach(function(c){if(c.checked)done++;});
+  var ckPct=cbs.length?Math.round(done/cbs.length*100):0;
+  var scores=Object.values(S.scores).filter(function(v){return v>0;});
+  var avg=scores.length?Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length):null;
+  var pct=Math.round((ckPct*0.5)+(Math.min(100,th/672*100)*0.5));
+  document.getElementById("sHours").textContent=th+" h";
+  document.getElementById("sAvg").textContent=avg!==null?avg+" %":"\u2014";
+  if(avg!==null)document.getElementById("sAvg").style.color=avg>=70?"var(--accent)":avg>=60?"var(--amber)":"var(--red)";
+  document.getElementById("heroPct").textContent=pct+"%";
+  document.getElementById("heroRing").style.strokeDashoffset=125.66-(125.66*pct/100);
+  document.getElementById("cumHint").textContent=th+" / 672 h";
+  document.getElementById("cumFill").style.width=Math.min(100,th/672*100)+"%";
+}
+function goTab(id){
+  document.querySelectorAll(".nav-item").forEach(function(n){n.classList.remove("on");});
+  document.querySelectorAll(".pnl").forEach(function(p){p.classList.remove("on");});
+  var map={plan:0,track:1,method:2,tools:3};
+  document.querySelectorAll(".nav-item")[map[id]].classList.add("on");
+  document.getElementById("p-"+id).classList.add("on");
+  window.scrollTo(0,0);
+}
+async function init(){
+  await load();
+  buildTimeline();buildScores();buildBo();buildHrs();
+  var ta=document.getElementById("notesTA");
+  if(S.notes)ta.value=S.notes;
+  ta.addEventListener("input",function(){S.notes=ta.value;sav();});
+  upAll();
+  if(window.navigator.standalone||window.matchMedia('(display-mode:standalone)').matches){var tip=document.getElementById("installTip");if(tip)tip.style.display="none";}
+}
+init();
+</script>
+</body>
+</html>
